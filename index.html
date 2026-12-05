@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Launchpad — Ship your startup in a weekend</title>
+<meta name="description" content="Launchpad is a simple toolkit for founders: landing page, analytics and payments in one place." />
+<style>
+  :root{
+    --bg:#0b1020;
+    --bg-soft:#121a33;
+    --card:rgba(255,255,255,.045);
+    --line:rgba(255,255,255,.10);
+    --text:#eef2ff;
+    --muted:#a3adcb;
+    --brand:#6366f1;
+    --brand-2:#22d3ee;
+    --ok:#34d399;
+    --err:#f87171;
+    --radius:16px;
+    --max:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:
+      radial-gradient(900px 500px at 12% -10%, rgba(99,102,241,.32), transparent 60%),
+      radial-gradient(800px 480px at 92% 0%, rgba(34,211,238,.22), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 22px}
+  a{color:inherit;text-decoration:none}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:20;
+    backdrop-filter:blur(14px);
+    background:rgba(11,16,32,.72);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;gap:26px;height:66px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:1.05rem}
+  .logo .mark{
+    width:28px;height:28px;border-radius:9px;
+    background:linear-gradient(135deg,var(--brand),var(--brand-2));
+    box-shadow:0 6px 18px rgba(99,102,241,.45);
+  }
+  .nav .links{display:flex;gap:22px;margin-left:auto;font-size:.93rem;color:var(--muted)}
+  .nav .links a:hover{color:var(--text)}
+  .btn{
+    display:inline-block;border:1px solid var(--line);
+    padding:10px 18px;border-radius:999px;font-weight:600;font-size:.92rem;
+    background:var(--card);cursor:pointer;transition:.18s ease;color:var(--text);
+  }
+  .btn:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.28)}
+  .btn.primary{
+    border-color:transparent;
+    background:linear-gradient(135deg,var(--brand),var(--brand-2));
+    color:#08101f;
+  }
+  .btn.primary:hover{box-shadow:0 12px 30px rgba(99,102,241,.38)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:76px 0 40px;display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1px solid var(--line);background:var(--card);
+    padding:6px 14px;border-radius:999px;font-size:.8rem;color:var(--muted);margin-bottom:20px;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+  h1{font-size:clamp(2.1rem,4.6vw,3.35rem);line-height:1.08;letter-spacing:-.035em;margin:0 0 16px;font-weight:800}
+  .grad{background:linear-gradient(120deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);font-size:1.06rem;max-width:46ch;margin:0 0 28px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .trust{margin-top:22px;font-size:.82rem;color:var(--muted)}
+
+  /* ---------- dashboard mock ---------- */
+  .mock{
+    border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,var(--bg-soft),rgba(18,26,51,.55));
+    padding:20px;box-shadow:0 30px 70px rgba(0,0,0,.42);
+  }
+  .mock-top{display:flex;gap:6px;margin-bottom:16px}
+  .mock-top span{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.22)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+  .stat{border:1px solid var(--line);border-radius:12px;padding:12px;background:rgba(255,255,255,.03)}
+  .stat b{display:block;font-size:1.25rem;letter-spacing:-.02em}
+  .stat small{color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em}
+  .bars{display:flex;align-items:flex-end;gap:9px;height:112px;padding-top:8px}
+  .bars i{flex:1;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,var(--brand),rgba(34,211,238,.55));animation:grow .9s ease both}
+  @keyframes grow{from{transform:scaleY(.15);opacity:.3}to{transform:scaleY(1);opacity:1}}
+
+  /* ---------- sections ---------- */
+  section{padding:64px 0}
+  .head{text-align:center;margin-bottom:40px}
+  .head h2{font-size:clamp(1.6rem,3vw,2.1rem);letter-spacing:-.03em;margin:0 0 10px}
+  .head p{color:var(--muted);margin:0}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{
+    border:1px solid var(--line);border-radius:var(--radius);padding:26px;
+    background:var(--card);transition:.2s ease;
+  }
+  .card:hover{transform:translateY(-4px);border-color:rgba(99,102,241,.5);background:rgba(255,255,255,.06)}
+  .icon{
+    width:40px;height:40px;border-radius:11px;display:grid;place-items:center;margin-bottom:14px;
+    background:linear-gradient(135deg,rgba(99,102,241,.35),rgba(34,211,238,.28));
+    font-size:1.1rem;
+  }
+  .card h3{margin:0 0 8px;font-size:1.05rem;letter-spacing:-.01em}
+  .card p{margin:0;color:var(--muted);font-size:.94rem}
+
+  /* ---------- pricing ---------- */
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
+  .plan{border:1px solid var(--line);border-radius:var(--radius);padding:28px;background:var(--card);display:flex;flex-direction:column;gap:16px}
+  .plan.best{border-color:rgba(99,102,241,.75);background:linear-gradient(180deg,rgba(99,102,241,.16),var(--card));position:relative}
+  .tag{position:absolute;top:-11px;left:28px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#08101f;font-size:.68rem;font-weight:800;padding:4px 11px;border-radius:999px;letter-spacing:.06em}
+  .price{font-size:2.1rem;font-weight:800;letter-spacing:-.03em}
+  .price span{font-size:.85rem;font-weight:500;color:var(--muted)}
+  .plan ul{margin:0;padding:0;list-style:none;display:grid;gap:9px;font-size:.92rem;color:var(--muted)}
+  .plan li::before{content:"✓  ";color:var(--ok);font-weight:700}
+
+  /* ---------- signup ---------- */
+  .signup{
+    max-width:640px;margin:0 auto;text-align:center;
+    border:1px solid var(--line);border-radius:20px;padding:40px 28px;
+    background:linear-gradient(180deg,rgba(99,102,241,.14),var(--card));
+  }
+  form{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap;justify-content:center}
+  input[type=email]{
+    flex:1 1 280px;min-width:0;padding:13px 16px;border-radius:999px;
+    border:1px solid var(--line);background:rgba(0,0,0,.28);color:var(--text);font-size:.95rem;font-family:inherit;
+  }
+  input[type=email]:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(99,102,241,.22)}
+  #msg{margin:14px 0 0;font-size:.88rem;min-height:1.3em}
+  #msg.ok{color:var(--ok)}
+  #msg.err{color:var(--err)}
+
+  footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.85rem;text-align:center}
+
+  @media (max-width:880px){
+    .hero{grid-template-columns:1fr;gap:38px;padding-top:52px}
+    .grid3,.plans{grid-template-columns:1fr}
+    .nav .links{display:none}
+    section{padding:48px 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="mark"></span> Launchpad</a>
+    <nav class="links">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#signup">Get started</a>
+    </nav>
+    <a class="btn primary" href="#signup">Start free</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="wrap hero">
+    <div>
+      <span class="pill"><span class="dot"></span> Now onboarding early teams</span>
+      <h1>Launch your startup <span class="grad">in a weekend</span></h1>
+      <p class="sub">Launchpad bundles a landing page, analytics and payments into one simple toolkit — so you can validate your idea instead of wiring up tools.</p>
+      <div class="cta">
+        <a class="btn primary" href="#signup">Create free account</a>
+        <a class="btn" href="#features">See how it works</a>
+      </div>
+      <p class="trust">No credit card · Free forever plan · Set up in under 5 minutes</p>
+    </div>
+
+    <div class="mock" aria-hidden="true">
+      <div class="mock-top"><span></span><span></span><span></span></div>
+      <div class="stats">
+        <div class="stat"><small>Visitors</small><b>12.4k</b></div>
+        <div class="stat"><small>Signups</small><b>1,908</b></div>
+        <div class="stat"><small>MRR</small><b>$4.2k</b></div>
+      </div>
+      <div class="bars">
+        <i style="height:35%"></i><i style="height:58%"></i><i style="height:44%"></i>
+        <i style="height:76%"></i><i style="height:62%"></i><i style="height:92%"></i>
+        <i style="height:70%"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="wrap">
+      <div class="head">
+        <h2>Everything a first version needs</h2>
+        <p>Three simple building blocks, no boilerplate.</p>
+      </div>
+      <div class="grid3">
+        <article class="card">
+          <div class="icon">⚡</div>
+          <h3>Landing pages</h3>
+          <p>Pick a template, edit the copy and publish to your own domain in minutes.</p>
+        </article>
+        <article class="card">
+          <div class="icon">📈</div>
+          <h3>Analytics</h3>
+          <p>Track visits, conversion and retention with a dashboard that's readable at a glance.</p>
+        </article>
+        <article class="card">
+          <div class="icon">💳</div>
+          <h3>Payments</h3>
+          <p>Take subscriptions and one-off payments with hosted checkout — no backend required.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="wrap">
+      <div class="head">
+        <h2>Simple, honest pricing</h2>
+        <p>Start free. Upgrade only when you outgrow it.</p>
+      </div>
+      <div class="plans">
+        <div class="plan">
+          <h3>Free</h3>
+          <div class="price">$0<span> /mo</span></div>
+          <ul>
+            <li>1 landing page</li>
+            <li>Core analytics</li>
+            <li>Community support</li>
+          </ul>
+          <a class="btn" href="#signup">Start free</a>
+        </div>
+        <div class="plan best">
+          <span class="tag">MOST POPULAR</span>
+          <h3>Growth</h3>
+          <div class="price">$19<span> /mo</span></div>
+          <ul>
+            <li>Unlimited pages</li>
+            <li>Payments + 5% fee waived</li>
+            <li>Custom domain</li>
+            <li>Email support</li>
+          </ul>
+          <a class="btn primary" href="#signup">Choose Growth</a>
+        </div>
+        <div class="plan">
+          <h3>Scale</h3>
+          <div class="price">$49<span> /mo</span></div>
+          <ul>
+            <li>Everything in Growth</li>
+            <li>Team seats &amp; roles</li>
+            <li>A/B testing</li>
+            <li>Priority support</li>
+          </ul>
+          <a class="btn" href="#signup">Choose Scale</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIGNUP -->
+  <section id="signup">
+    <div class="wrap">
+      <div class="signup">
+        <h2 style="margin:0 0 8px;letter-spacing:-.03em">Get early access</h2>
+        <p style="color:var(--muted);margin:0">Drop your email and we'll send your invite.</p>
+        <form id="signup-form" novalidate>
+          <input id="email" type="email" placeholder="you@company.com" aria-label="Email address" required />
+          <button class="btn primary" type="submit">Join waitlist</button>
+        </form>
+        <p id="msg" role="status"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="year">2025</span> Launchpad — a simple startup demo.</div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  var form = document.getElementById('signup-form');
+  var input = document.getElementById('email');
+  var msg = document.getElementById('msg');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var value = input.value.trim();
+    var valid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+
+    if (!valid) {
+      msg.className = 'err';
+      msg.textContent = 'Please enter a valid email address.';
+      return;
+    }
+    msg.className = 'ok';
+    msg.textContent = 'Thanks! Your invite is on the way to ' + value + '.';
+    form.reset();
+  });
+</script>
+</body>
+</html>
