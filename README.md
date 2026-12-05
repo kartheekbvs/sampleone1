@@ -1,13 +1,14 @@
 # sampleone1
 
-A single-file startup landing page demo, auto-deployed to GitHub Pages.
+A single-file startup landing page demo, with a ready-to-activate GitHub Pages
+deploy workflow.
 
 ## Contents
 
 | File | Purpose |
 |---|---|
 | `index.html` | Self-contained startup landing page (HTML + CSS + JS, no dependencies) |
-| `.github/workflows/pages.yml` | GitHub Actions workflow that creates/enables Pages and deploys the site |
+| `pages.workflow.yml` | The Pages deploy workflow, ready to move to `.github/workflows/pages.yml` |
 | `README.md` | This file |
 
 ## Run / preview
@@ -36,7 +37,10 @@ unchanged when served from a subpath such as GitHub Pages.
 
 ## Deploying to GitHub Pages (automatic)
 
-The workflow lives at **`.github/workflows/pages.yml`**. It deploys the site on
+The workflow is committed as **`pages.workflow.yml`** in the repo root, because
+this connection's token cannot push into `.github/workflows/` yet (see
+[GitHub rejects the workflow push](#github-rejects-the-workflow-push-with-http-404)).
+Move it to `.github/workflows/pages.yml` to activate it. It deploys the site on
 every push to `main`, and can also be run on demand from the Actions tab via
 `workflow_dispatch`.
 
@@ -108,15 +112,23 @@ Once the run finishes, the published URL appears in the run summary and in the
 https://kartheekbvs.github.io/sampleone1/
 ```
 
-### If the push to `.github/workflows/` is rejected with HTTP 404
+### How to add the workflow file
+
+Move `pages.workflow.yml` into place, using either method:
+
+- **Web UI (no token scope needed):** repo → **Add file → Create new file** → name
+  it `.github/workflows/pages.yml` → paste the YAML above → **Commit**.
+- **Command line (needs the `workflow` scope):**
+  `git mv pages.workflow.yml .github/workflows/pages.yml`
+
+### GitHub rejects the workflow push with HTTP 404
 
 Adding files under `.github/workflows/` requires a GitHub token with the
-**`workflow`** scope. Without it GitHub returns `HTTP 404: Not Found`, which is
-why the workflow previously sat at the repo root as `pages.workflow.yml`. Fix it
-by re-authorizing the token with the scope enabled (classic PAT: tick the
-`workflow` box; fine-grained PAT: **Workflows → Read and write**), then
-`git mv pages.workflow.yml .github/workflows/pages.yml`. Files outside
-`.github/workflows/` are unaffected.
+**`workflow`** scope. Without it, GitHub returns `HTTP 404: Not Found`, which is
+why the workflow is kept at the repo root as `pages.workflow.yml`. Fix it by
+re-authorizing the token with the scope enabled (classic PAT: tick the
+`workflow` box; fine-grained PAT: **Workflows → Read and write**), then push
+again. Files outside `.github/workflows/` are unaffected.
 
 ### If auto-enable fails
 
